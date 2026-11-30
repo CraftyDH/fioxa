@@ -6,16 +6,12 @@ members = ["fioxa_rpc","input", "kernel_sys", "kernel_userspace", "userspace", "
 edition = "2024"
 
 [workspace.dependencies]
-fioxa_rpc = { path = "fioxa_rpc" }
 input = { path = "input" }
 kernel_sys = { path = "kernel_sys" }
 kernel_userspace = { path = "kernel_userspace" }
-userspace = { path = "userspace" }
-userspace_slaballoc = { path = "userspace_slaballoc" }
 
 anyhow = { version = "1.0.102", default-features = false }
 bitflags = { version = "2.9.0", default-features = false }
-hashbrown = { version = "0.15", default-features = false, features = ["default-hasher"] }
 heapless = "0.9.1"
 lock_api = { version = "0.4.12", default-features = false }
 log = "0.4"

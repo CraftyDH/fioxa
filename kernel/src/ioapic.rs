@@ -6,7 +6,6 @@ use core::{
 
 use acpi::{AcpiTable, sdt::SdtHeader};
 use alloc::{sync::Arc, vec::Vec};
-use bit_field::BitField;
 use kernel_sys::types::VMMapFlags;
 use spin::Once;
 use x86_64::instructions::interrupts::without_interrupts;
@@ -119,7 +118,7 @@ fn set_redirect_entry(apic_base: usize, processor: u32, irq: u8, vector: u8, ena
     write_ioapic_register(apic_base, 0x11 + 2 * irq, high);
 
     // Unmask?
-    low.set_bit(16, !enable);
+    low = low.set_bit(16, !enable);
     // Level sensitive
     // low |= 1 << 15;
 
@@ -135,8 +134,8 @@ fn set_redirect_entry(apic_base: usize, processor: u32, irq: u8, vector: u8, ena
 }
 
 fn mask_redirect_entry(apic_base: usize, irq: u8) {
-    let mut low = read_ioapic_register(apic_base, 0x10 + 2 * irq);
-    low.set_bit(16, true); // mask
+    let low = read_ioapic_register(apic_base, 0x10 + 2 * irq);
+    let low = low.set_bit(16, true); // mask
     write_ioapic_register(apic_base, 0x10 + 2 * irq, low);
 }
 

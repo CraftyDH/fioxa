@@ -13,7 +13,6 @@ kernel_userspace = { path = "../libs/kernel_userspace" }
 input = {path = "../libs/input"}
 
 acpi = "5.2.0"
-bit_field = "0.10"
 bitflags = { version = "2.9.0", default-features = false }
 capnp = { version = "0.25.3", default-features = false, features = ["alloc"] }
 elf = { version = "0.8.0", default-features = false, features = ["alloc"] }

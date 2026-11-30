@@ -10,11 +10,8 @@ input.workspace = true
 kernel_sys.workspace = true
 
 bitflags.workspace = true
-hashbrown.workspace = true
 heapless.workspace = true
 lock_api.workspace = true
 num-derive.workspace = true
 num-traits.workspace = true
-numeric-sort.workspace = true
-spin.workspace = true
 thiserror.workspace = true

@@ -15,5 +15,3 @@ userspace_slaballoc = { path = "../libs/userspace_slaballoc" }
 capnp = { version = "0.25.3", default-features = false, features = ["alloc"] }
 hashbrown = { version = "0.15", default-features = false, features = ["default-hasher"] }
 log = "0.4"
-spin = "0.10.0"
-x86_64 = "0.15"

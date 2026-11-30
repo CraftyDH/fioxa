@@ -2,9 +2,6 @@
 resolver = "3"
 members = ["amd_pcnet", "ps2"]
 
-[workspace.package]
-edition = "2024"
-
 [workspace.dependencies]
 fioxa_rpc = { path = "../libs/fioxa_rpc" }
 kernel_sys = { path = "../libs/kernel_sys" }
@@ -13,7 +10,5 @@ userspace = { path = "../libs/userspace" }
 userspace_slaballoc = { path = "../libs/userspace_slaballoc" }
 
 capnp = { version = "0.25.3", default-features = false, features = ["alloc"] }
-hashbrown = { version = "0.15", default-features = false, features = ["default-hasher"] }
-log = "0.4"
 spin = "0.10.0"
 x86_64 = "0.15"

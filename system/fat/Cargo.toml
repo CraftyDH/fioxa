@@ -15,5 +15,4 @@ userspace.workspace = true
 capnp.workspace = true
 hashbrown.workspace = true
 log.workspace = true
-x86_64.workspace = true
 

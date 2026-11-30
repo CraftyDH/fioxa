@@ -5,7 +5,6 @@ pub mod port;
 use core::ptr::null_mut;
 
 use alloc::sync::Arc;
-use bit_field::BitField;
 
 use fioxa_rpc::{disk_capnp, server::RPCServer, service::ServiceExecutor};
 use kernel_sys::{
@@ -126,7 +125,7 @@ impl AHCIDriver {
         let ports_implemented = abar.ports_implemented.read();
 
         for (i, port) in (abar.ports).iter_mut().enumerate() {
-            if ports_implemented.get_bit(i) {
+            if ports_implemented.bit(i.try_into().unwrap()) {
                 let port_type = Self::check_port_type(port);
 
                 trace!("SATA: {port_type:?}");

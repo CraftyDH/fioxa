@@ -15,3 +15,6 @@ log = "0.4"
 
 x86_64 = "0.15"
 modular-bitfield = { version = "0.12", default-features = false }
+
+[profile.dev.package.compiler_builtins]
+opt-level = "s"

@@ -7,11 +7,11 @@ edition = "2024"
 
 [features]
 # enables stdin/stdout/stderr
-console = []
+console = ["dep:spin"]
 
 [dependencies]
-fioxa_rpc.workspace = true
 kernel_userspace.workspace = true
 
 spin.workspace = true
+spin.optional = true
 log.workspace = true
